@@ -1,0 +1,10 @@
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,10,10,.94);display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center}
+.lb[hidden]{display:none}
+.lb figure{grid-column:2;grid-row:1}.lb-p{grid-column:1;grid-row:1}.lb-n{grid-column:3;grid-row:1}
+.lb figure{margin:0;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 0 24px;gap:12px}
+.lb img{max-width:100%;max-height:calc(100dvh - 110px);object-fit:contain;display:block}
+.lb figcaption{color:#bbb;font:13px/1 system-ui,sans-serif;letter-spacing:.04em}
+.lb button{background:none;border:0;color:#eee;font:300 40px/1 system-ui,sans-serif;width:56px;height:56px;cursor:pointer;border-radius:50%}
+.lb button:hover,.lb button:focus-visible{background:rgba(255,255,255,.1);outline:none}
+.lb-x{position:absolute;top:8px;right:8px;font-size:32px!important}
+@media(max-width:600px){.lb{grid-template-columns:8px minmax(0,1fr) 8px}.lb-p,.lb-n{display:none}}

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>NAKANIWA 記録写真</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="assets/lightbox.css">
+<style>
+/* VOICE 静かな記録。IDEA 一冊の写真集とその付録のコンタクトシート。PICTURE 一覧は大きな表紙、各回は正方形のタイル。
+   COLOUR 白地に墨色、差し色なし。TYPE 明朝と欧文セリフ。LAYOUT 一列、広い余白、縦位置は幅を詰める。 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#1b1b1b,#e9e6e1);--mute:light-dark(#777,#9a9690);--rule:light-dark(#e4e2de,#2a2a2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Shippori Mincho","Cormorant Garamond",serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,p,dd{word-break:auto-phrase;line-break:strict}
+.en{font-family:"Cormorant Garamond",serif;letter-spacing:.02em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{padding:clamp(40px,8vw,110px) max(6vw,20px) 0;max-width:1240px;margin:auto}
+.mast{font-weight:400;font-size:clamp(22px,6.6vw,48px);line-height:1.1;margin:0;letter-spacing:.06em;white-space:nowrap}
+.mast .nw{white-space:nowrap}
+.mast .en{display:block;font-size:max(14px,.5em);font-style:italic;color:var(--mute);margin-top:12px;letter-spacing:.04em}
+.back{display:inline-block;margin-bottom:28px;font-size:14px;color:var(--mute);text-decoration:none;padding:10px 0}
+.back:hover{color:var(--ink)}
+</style>
+<header class="top">
+  <a class="back" id="back" href="#all" hidden>← 一覧へ / <span class="en">All sessions</span></a>
+  <h1 class="mast">NAKANIWA <span class="nw">記録写真</span><span class="en">Nakaniwa Archive — photographs</span></h1>
+</header>
+
+<style>
+.list{max-width:1240px;margin:clamp(40px,6vw,80px) auto 0;padding:0 max(6vw,20px) 100px;display:grid;gap:clamp(56px,8vw,104px)}
+.series{display:grid;gap:clamp(18px,2.4vw,28px)}
+.series h2{font-weight:400;font-size:clamp(18px,5.6vw,30px);line-height:1.3;margin:0;white-space:nowrap;border-top:1px solid var(--rule);padding-top:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(28px,3.4vw,44px) clamp(16px,2.4vw,32px)}
+.card{text-decoration:none;display:grid;gap:12px;align-content:start}
+.card img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;transition:opacity .3s;background:var(--rule)}
+.card:hover img{opacity:.85}
+.card h3{font-weight:400;font-size:20px;line-height:1.3;margin:0;white-space:nowrap}
+.card h3 .en{font-size:15px;color:var(--mute);margin-left:10px}
+.card p{margin:0;color:var(--mute);font-size:14px;line-height:1.6}
+.card p .en{display:block}
+@media(min-width:701px){.series h2{font-size:clamp(22px,2.6vw,30px)}}
+@media(max-width:600px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.card{gap:8px}.card h3{font-size:17px}.card h3 .en{font-size:13px;margin-left:6px}.card p{font-size:13px}}
+</style>
+<main id="home" class="list"></main>
+
+<style>
+.album{max-width:1240px;margin:clamp(40px,6vw,72px) auto 0;padding:0 max(6vw,20px) 120px}
+.ahead{border-top:1px solid var(--rule);padding-top:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px;margin-bottom:clamp(48px,7vw,96px)}
+.ahead h2{font-weight:400;font-size:clamp(16px,5.2vw,36px);line-height:1.3;margin:0;white-space:nowrap}
+.ahead h2 .en{display:block;font-size:.62em;color:var(--mute);margin-top:6px}
+.ahead dl{margin:0;display:grid;grid-template-columns:auto auto;gap:2px 20px;font-size:15px;align-self:end}
+.ahead dt{color:var(--mute)}.ahead dd{margin:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(31%,190px),1fr));gap:6px}
+.tiles button{border:0;padding:0;background:var(--rule);cursor:zoom-in;aspect-ratio:1;overflow:hidden;display:block}
+.tiles img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .3s}
+.tiles button:hover img{opacity:.82}
+.tiles button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.count{font-size:13px;color:var(--mute);margin:0 0 14px;font-family:"Cormorant Garamond",serif}
+@media(max-width:600px){.ahead dd .sep{display:none}.ahead dd .en{display:block}.ahead dl{gap:8px 16px}.tiles{gap:3px;grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pager{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;border-top:1px solid var(--rule);margin-top:clamp(48px,6vw,80px);padding-top:20px;font-size:15px}
+.pager a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.pager a:hover{text-decoration:underline}
+.pager .nx{justify-self:end}.pager .up{justify-self:center;color:var(--mute)}
+.foot{text-align:center;color:var(--mute);font-size:13px;padding:60px 20px}
+</style>
+<main id="album" class="album" hidden></main>
+<p class="foot">© 撮影者に帰属します / <span class="en">Photographs © the photographer</span></p>
+
+<script src="assets/albums.js"></script>
+<script src="assets/lightbox.js"></script>
+<script>
+{
+  const home = document.getElementById('home'), album = document.getElementById('album'), back = document.getElementById('back');
+  function pager(a) {
+    const list = ALBUMS.filter(x => x.series === a.series).sort((p, q) => p.no - q.no);
+    const k = list.indexOf(a), pv = list[k - 1], nx = list[k + 1];
+    return `<nav class="pager" aria-label="前後の回 / Sessions">
+      <span>${pv ? `<a href="#${esc(pv.id)}">← 第${pv.no}回</a>` : ''}</span>
+      <a class="up" href="#all">一覧へ / <span class="en">All sessions</span></a>
+      <span class="nx">${nx ? `<a href="#${esc(nx.id)}">第${nx.no}回 →</a>` : ''}</span>
+    </nav>`;
+  }
+  function render() {
+    const a = currentAlbum();
+    home.hidden = !!a; album.hidden = !a; back.hidden = !a;
+    if (!a) {
+      home.innerHTML = SERIES.map(s => {
+        const list = ALBUMS.filter(x => x.series === s.id).sort((p, q) => p.no - q.no);
+        if (!list.length) return '';
+        return `<section class="series"><h2>${esc(s.ja)}</h2><div class="cards">${list.map(x => `
+          <a class="card" href="#${esc(x.id)}">
+            <img src="${esc(x.dir)}/${esc(x.cover)}_s.jpg" alt="" loading="lazy">
+            <h3>第${x.no}回<span class="en">No. ${x.no}</span></h3>
+            <p>${esc(x.date_ja)}<span class="en">${esc(x.date_en)}</span></p>
+          </a>`).join('')}</div></section>`;
+      }).join('');
+      document.title = 'NAKANIWA 記録写真';
+      scrollTo(0, 0);
+      return;
+    }
+    const items = photoItems(a);
+    album.innerHTML = `
+      <div class="ahead">
+        <h2>${esc(a.series_ja)}第${a.no}回</h2>
+        <dl><dt>日付 / <span class="en">Date</span></dt><dd>${esc(a.date_ja)}<span class="sep"> / </span><span class="en">${esc(a.date_en)}</span></dd>
+        <dt>撮影 / <span class="en">Photos</span></dt><dd>${esc(a.photo_ja)}<span class="sep"> / </span><span class="en">${esc(a.photo_en)}</span></dd></dl>
+      </div>
+      <p class="count">${items.length}枚 / <span class="en">${items.length} photos</span></p>
+      <div class="tiles">${items.map((p, i) => `<button data-i="${i}" aria-label="拡大 ${i + 1}"><img src="${esc(p.thumb)}" alt="${esc(p.alt)}" loading="lazy"></button>`).join('')}</div>
+      ${pager(a)}`;
+    album.querySelectorAll('button[data-i]').forEach(b => b.onclick = () => openLightbox(items, +b.dataset.i));
+    document.title = a.series_ja + ' 第' + a.no + '回 | NAKANIWA';
+    scrollTo(0, 0);
+  }
+  bindNav(render);
+  render();
+}
+</script>
+</body>
+</html>
